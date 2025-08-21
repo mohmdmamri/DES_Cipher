@@ -1,0 +1,457 @@
+/* static/css/style.css */
+:root {
+    --bg-dark: #111827;
+    --bg-glass: rgba(255, 255, 255, 0.05);
+    --border-glass: rgba(255, 255, 255, 0.1);
+    --primary-glow: #3b82f6;
+    /* --- COLOR ADJUSTMENT: Changed the secondary color for better contrast --- */
+    --secondary-glow: #c026d3; /* From #8b5cf6 */
+}
+
+body.modern-bg {
+    background-color: var(--bg-dark);
+    font-family: 'Cairo', sans-serif;
+}
+
+.font-cairo {
+    font-family: 'Cairo', sans-serif;
+}
+
+.main-content-glass {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 1rem;
+    padding: 1rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.tab-btn-modern {
+    flex: 1;
+    padding: 1rem;
+    text-align: center;
+    font-weight: 600;
+    color: #a0aec0;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+    display: flex; /* Ensure flex is enabled for alignment */
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem; /* Space between icon and text */
+}
+.tab-btn-modern:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+}
+.tab-btn-modern.active {
+    color: white;
+    border-bottom-color: var(--primary-glow);
+}
+
+
+/* Hero Section */
+.hero-section-modern {
+    transition: transform 0.4s ease-out;
+}
+
+/* Button Improvement */
+.btn-primary-modern, .btn-secondary-modern {
+    font-weight: bold;
+    padding: 0.8rem 2rem;
+    border-radius: 0.5rem;
+    transition: all 0.4s ease; /* Smoother transition */
+    border: 2px solid transparent;
+}
+
+.btn-primary-modern {
+    color: white;
+    /* Animated Gradient Background */
+    background: linear-gradient(90deg, var(--primary-glow), var(--secondary-glow), var(--primary-glow));
+    background-size: 200% 100%;
+    background-position: right bottom;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary-modern:hover {
+    background-position: left bottom; /* Animate the gradient on hover */
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4); /* Enhanced glow effect */
+}
+
+.btn-secondary-modern {
+    background: transparent;
+    border-color: white;
+    color: white;
+}
+.btn-secondary-modern:hover {
+    background: white;
+    color: var(--bg-dark);
+    transform: translateY(-3px) scale(1.05);
+}
+
+
+/* Glass Cards */
+.glass-card {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+.glass-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.1);
+}
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: white;
+    transition: transform 0.3s ease;
+}
+.glass-card:hover .card-icon {
+    transform: scale(1.1) rotate(15deg);
+}
+
+
+/* Why Us Section */
+.why-us-item {
+    transition: transform 0.3s ease;
+}
+.why-us-item:hover {
+    transform: translateY(-5px);
+}
+.why-us-item i {
+    transition: transform 0.3s ease;
+}
+.why-us-item:hover i {
+    transform: scale(1.2);
+}
+
+/* Get Started Banner */
+.get-started-banner {
+    background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+    border-radius: 1rem;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+.get-started-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 30%);
+    animation: rotate 20s linear infinite;
+}
+
+
+/* Animations */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-down {
+    animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s forwards;
+    opacity: 0;
+}
+
+.animate-bounce-in {
+    animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s forwards;
+    opacity: 0;
+}
+
+.animate-bounce-in-delay {
+    animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.6s forwards;
+    opacity: 0;
+}
+
+.step-icon-explained {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+/* --- Form Styling for Modern Design --- */
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #cbd5e1; /* Light gray for text */
+}
+
+.form-input {
+    width: 100%;
+    background-color: rgba(17, 24, 39, 0.8); /* Dark blue-gray, semi-transparent */
+    color: white;
+    border: 1px solid var(--border-glass);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.form-input::placeholder {
+    color: #4b5563; /* Darker gray for placeholder */
+}
+
+/* Style for select dropdown arrow */
+select.form-input {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="white" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: left 0.75rem center;
+    padding-left: 2.5rem; /* Space for the arrow */
+}
+
+.copy-btn {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    color: #9ca3af;
+    background: transparent;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.copy-btn:hover {
+    color: white;
+}
+
+/* --- Tooltip Styling --- */
+.info-tooltip {
+    position: relative;
+    display: inline-block;
+    margin-right: 8px; /* مسافة بجانب العنوان */
+    color: #9ca3af; /* لون الأيقونة */
+    cursor: pointer;
+}
+
+.info-tooltip .tooltip-text {
+    visibility: hidden;
+    width: 250px;
+    background-color: #1f2937; /* لون خلفية الشرح */
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 10px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%; /* يظهر فوق الأيقونة */
+    left: 50%;
+    margin-left: -125px; /* لتوسيط الشرح */
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0.875rem; /* حجم خط أصغر */
+    font-weight: normal; /* وزن خط عادي */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.info-tooltip .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #1f2937 transparent transparent transparent; /* سهم يشير للأسفل */
+}
+
+.info-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* --- Styles from how_to_use.html --- */
+.sub-section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    text-align: right;
+}
+.styled-list {
+    list-style-type: none;
+    padding-right: 0;
+}
+.styled-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+    text-align: right;
+}
+.styled-list .list-icon {
+    color: var(--primary-glow);
+    margin-top: 5px;
+}
+.styled-table {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-collapse: collapse;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+.styled-table th, .styled-table td {
+    border: 1px solid var(--border-glass);
+    padding: 0.75rem;
+    text-align: center;
+    font-family: monospace;
+}
+.styled-table th {
+    background-color: rgba(59, 130, 246, 0.2);
+    color: #d1d5db;
+    font-weight: bold;
+}
+.styled-table td {
+    background-color: rgba(17, 24, 39, 0.8);
+    color: #e5e7eb;
+}
+.code-block {
+    font-family: monospace;
+    background-color: rgba(17, 24, 39, 0.8);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-glass);
+    margin: 1rem 0;
+    color: #38a169;
+    direction: rtl; /* Important for code blocks */
+    text-align: right;
+    white-space: pre; /* Use pre for better code formatting */
+    overflow-x: auto; /* Allow horizontal scrolling */
+}
+
+/* --- Responsive Design for Mobile --- */
+@media (max-width: 768px) {
+    /* --- GENERAL LAYOUT & TYPOGRAPHY --- */
+    .px-6.py-12 {
+        padding: 1.5rem 1rem;
+    }
+    h2.text-4xl {
+        font-size: 2rem; /* Reduce main title size */
+    }
+    p.text-lg {
+        font-size: 1rem;
+    }
+    .text-center.mb-16 {
+        margin-bottom: 3rem;
+    }
+    .space-y-12 > * + * {
+        margin-top: 2rem;
+    }
+
+    /* --- CARDS & HEADERS --- */
+    .glass-card {
+        padding: 1.5rem;
+        text-align: right; /* Align card content to the right */
+    }
+    .sub-section-header {
+        font-size: 1.25rem;
+        flex-direction: row-reverse; /* Put icon on the right */
+        justify-content: flex-end;
+    }
+
+    /* --- STYLED LISTS (PROFESSIONAL LOOK) --- */
+    .styled-list li {
+        gap: 0.5rem;
+        line-height: 1.6;
+    }
+    .styled-list .list-icon {
+        margin-top: 6px; /* Fine-tune icon alignment */
+        flex-shrink: 0; /* Prevent icon from shrinking */
+    }
+
+    /* --- CODE BLOCKS & TABLES --- */
+    .code-block {
+        font-size: 0.8rem;
+    }
+    .styled-table-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    }
+    .styled-table {
+        width: auto; /* Allow table to be wider than screen */
+        white-space: nowrap;
+    }
+    .styled-table th, .styled-table td {
+        padding: 0.5rem 0.75rem;
+    }
+
+    /* --- NAVBAR & BUTTONS --- */
+    .tab-btn-modern {
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size: 0.75rem;
+        padding: 0.75rem 0.5rem;
+    }
+    .tab-btn-modern .fas {
+        margin-left: 0 !important;
+        margin-bottom: 0.25rem;
+    }
+
+    .btn-primary-modern, .btn-secondary-modern {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.9rem;
+        width: 100%;
+    }
+    .hero-section-modern h2 {
+        font-size: 2.25rem;
+    }
+    .hero-section-modern p {
+        font-size: 1.125rem;
+    }
+    .hero-section-modern .flex {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .form-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}

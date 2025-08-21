@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block title %}طريقة الاستخدام{% endblock %}
+
+{% block content %}
+<div class="px-6 py-12 text-white">
+    <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4">
+            <i class="fas fa-book-open text-blue-400"></i>
+            شرح طريقة استخدام الخوارزمية
+        </h2>
+        <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+            دليل مبسط لفهم إعدادات التشفير وفك التشفير في أداة DES.
+        </p>
+    </div>
+
+    <div class="space-y-12">
+        <article class="glass-card p-8">
+            <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2">
+                <i class="fas fa-key ml-2 text-purple-400"></i>
+                1) المفتاح (Key) — يجب أن يكون 8 بايت
+            </h3>
+            <p class="text-gray-300">
+                المفتاح هو السرّ الذي يعتمد عليه التشفير. في خوارزمية DES، يجب أن يكون طوله 8 بايت بالضبط.
+            </p>
+            <h4 class="sub-section-header"><i class="fas fa-plus ml-2 text-green-400"></i>كيف تدخّله؟</h4>
+            <ul class="styled-list">
+                <li><i class="fas fa-check list-icon"></i> كنص: اكتب 8 أحرف ASCII (مثال: <strong class="text-green-300">DESKEY12</strong>).</li>
+            </ul>
+            <h4 class="sub-section-header"><i class="fas fa-exclamation-triangle ml-2 text-red-400"></i>أمثلة خاطئة</h4>
+            <ul class="styled-list">
+                <li><i class="fas fa-times list-icon"></i> <strong class="text-red-400">DESK</strong> (4 أحرف فقط).</li>
+                <li><i class="fas fa-times list-icon"></i> <strong class="text-red-400">DESKEY123</strong> (9 أحرف).</li>
+            </ul>
+            <p class="text-gray-400 mt-4">
+                <strong>نصيحة:</strong> تجنّب استخدام كلمات سهلة. الأفضل توليد مفتاح عشوائي.
+            </p>
+        </article>
+
+        <article class="glass-card p-8">
+            <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2">
+                <i class="fas fa-shield-alt ml-2 text-purple-400"></i>
+                2) وضع التشفير (Mode)
+            </h3>
+            
+            <h4 class="sub-section-header"><i class="fas fa-book-reader ml-2 text-blue-400"></i>A) ECB (Electronic Code Book)</h4>
+            <p class="text-gray-300">
+                <i class="fas fa-info-circle ml-2 text-blue-400"></i>
+                <strong>الفكرة:</strong> كل كتلة 8 بايت تُشفّر لوحدها بلا ارتباط بالكتلة السابقة.
+            </p>
+            <p class="text-gray-300">
+                <i class="fas fa-exclamation-triangle ml-2 text-yellow-400"></i>
+                <strong>العيب:</strong> غير آمن للبيانات المتكرّرة، حيث يكشف تكرار الكتل.
+            </p>
+
+            <h4 class="sub-section-header"><i class="fas fa-link ml-2 text-blue-400"></i>B) CBC (Cipher Block Chaining)</h4>
+            <p class="text-gray-300">
+                <i class="fas fa-info-circle ml-2 text-blue-400"></i>
+                <strong>الفكرة:</strong> قبل تشفير كل كتلة، نعمل XOR مع ناتج الكتلة السابقة (والأولى مع IV).
+            </p>
+            <p class="text-gray-300">
+                <i class="fas fa-check-circle ml-2 text-green-400"></i>
+                <strong>الميزة:</strong> يُخفي الأنماط، أكثر أمانًا من ECB.
+            </p>
+            <p class="text-gray-400 mt-4">
+                <strong>الخلاصة:</strong> اختر <strong class="text-green-300">CBC</strong> للبيانات الحقيقية، وابتعد عن ECB إلا لأغراض تعليمية.
+            </p>
+        </article>
+
+        <article class="glass-card p-8">
+            <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2">
+                <i class="fas fa-random ml-2 text-purple-400"></i>
+                3) المتجه الابتدائي (IV) — فقط عند اختيار CBC
+            </h3>
+            <p class="text-gray-300">
+                <i class="fas fa-info-circle ml-2 text-blue-400"></i>
+                هو 8 بايت تُستخدم لبدء العملية في وضع CBC مع الكتلة الأولى. يجب أن يكون فريدًا وعشوائيًا لكل رسالة جديدة.
+            </p>
+            <ul class="styled-list">
+                <li><i class="fas fa-check list-icon"></i><strong class="text-green-300">صحيح:</strong> اختر IV عشوائيًا بطول 8 بايت لكل رسالة.</li>
+                <li><i class="fas fa-times list-icon"></i><strong class="text-red-400">خطأ:</strong> استخدام نفس الـ IV كل مرة مع نفس المفتاح.</li>
+            </ul>
+        </article>
+
+        <article class="glass-card p-8">
+            <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2">
+                <i class="fas fa-grip-lines ml-2 text-purple-400"></i>
+                4) أسلوب الحشو (Padding Mode)
+            </h3>
+            <p class="text-gray-300 mb-4">
+                خوارزمية DES تعمل بكتل 8 بايت؛ لذلك إن لم تكن البيانات من مضاعفات 8، يجب حشوها.
+            </p>
+
+            <h4 class="sub-section-header"><i class="fas fa-star ml-2 text-yellow-400"></i>A) PAD_PKCS5 (الموصى به)</h4>
+            <p class="text-gray-300">
+                <i class="fas fa-info-circle ml-2 text-blue-400"></i>
+                <strong>كيف يعمل؟</strong> نحسب كم بايت نحتاج لإكمال الكتلة إلى 8، ثم نضيف هذا العدد من البايتات، بحيث تحمل كل بايت قيمة هذا العدد.
+            </p>
+            <div class="code-block">
+                إذا كان طول البيانات = 5 بايت
+                ← نحتاج 3 بايت لإكمالها إلى 8
+                ← نضيف 3 بايت كل منها يحمل القيمة "3"
+                ← [البيانات الأصلية][0x03][0x03][0x03]
+                <br>
+                إذا كان طول البيانات = 8 بايت (مضاعف 8)
+                ← نضيف كتلة حشو كاملة من 8 بايت
+                ← نضيف 8 بايت كل منها يحمل القيمة "8"
+                ← [البيانات الأصلية][0x08][0x08][0x08][0x08][0x08][0x08][0x08][0x08]
+            </div>
+            <p class="text-gray-300 mt-2">
+                <i class="fas fa-check-circle ml-2 text-green-400"></i>
+                <strong>الميزة:</strong> فك التشفير يعرف بدقة عدد البايتات التي يجب إزالتها من النهاية دون لبس.
+            </p>
+
+            <h4 class="sub-section-header"><i class="fas fa-square ml-2 text-red-400"></i>B) PAD_NORMAL</h4>
+            <p class="text-gray-300">
+                <i class="fas fa-info-circle ml-2 text-blue-400"></i>
+                <strong>كيف يعمل؟</strong> تختار حرف حشو ثابت (مثل <strong class="text-red-300">*</strong>) يُضاف حتى يكتمل المضاعف.
+            </p>
+            <p class="text-gray-300">
+                <i class="fas fa-times-circle ml-2 text-red-400"></i>
+                <strong>المشكلة:</strong> لو كانت بياناتك الأصلية تنتهي بنفس حرف الحشو، ممكن يحذف جزءًا أصليًا عن طريق الخطأ.
+            </p>
+            <p class="text-gray-400 mt-4">
+                <strong>الخلاصة:</strong> اختر <strong class="text-green-300">PAD_PKCS5</strong> دائمًا.
+            </p>
+        </article>
+
+
+        <article class="glass-card p-8">
+            <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2">
+                <i class="fas fa-file-alt ml-2 text-purple-400"></i>
+                5) البيانات والتنسيق
+            </h3>
+            <p class="text-gray-300">
+                <i class="fas fa-info-circle ml-2 text-blue-400"></i>
+                التشفير يعمل على بايتات إن أدخلت نصًا، سيُحوَّل إلى بايتات.
+            </p>
+
+            <p class="text-gray-300 mt-2">
+                انتبه أن الحروف العربية تأخذ أكثر من بايت، فيطول الحجم أسرع من الإنجليزية.
+            </p>
+
+            <h4 class="sub-section-header"><i class="fas fa-code ml-2 text-blue-400"></i>تنسيق الإخراج/الإدخال</h4>
+            <p class="text-gray-300">
+                هذه التنسيقات مهمة للتعامل مع البيانات في الواجهة:
+            </p>
+            <ul class="styled-list">
+                <li><i class="fas fa-square-full list-icon"></i><strong>Hex:</strong> تمثيل سداسي عشري مقروء (كل بايت = رقمين Hex).</li>
+                <li><i class="fas fa-font list-icon"></i><strong>Base64:</strong> تمثيل نصي مختصر مناسب للإرسال عبر الويب.</li>
+            </ul>
+        </article>
+
+        <article class="glass-card p-8">
+            <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2">
+                <i class="fas fa-check-double ml-2 text-green-400"></i>
+                6) مثال كامل (تسلسل قرارات بسيط)
+            </h3>
+            <ul class="styled-list">
+                <li><i class="fas fa-arrow-left list-icon"></i><strong>وضع التشفير:</strong> CBC</li>
+                <li><i class="fas fa-arrow-left list-icon"></i><strong>المفتاح:</strong> <strong class="text-green-300">DESKEY12</strong> (8 أحرف)</li>
+                <li><i class="fas fa-arrow-left list-icon"></i><strong>الـ IV:</strong> <strong class="text-green-300">A1B2C3D4</strong> (8 أحرف — جديد لكل رسالة)</li>
+                <li><i class="fas fa-arrow-left list-icon"></i><strong>الحشو:</strong> PAD_PKCS5</li>
+                <li><i class="fas fa-arrow-left list-icon"></i><strong>البيانات:</strong> Please encrypt my data</li>
+                <li><i class="fas fa-arrow-left list-icon"></i><strong>الإخراج:</strong> اعرض النتيجة كـ Base64</li>
+            </ul>
+            <p class="text-gray-400 mt-4">
+                <strong>النتيجة المتوقعة:</strong> بايتات مُشفّرة تُعرض كسلسلة Base64 (مثلاً شكل مثل ABCD...==).
+            </p>
+        </article>
+
+        <article class="glass-card p-8">
+            <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2">
+                <i class="fas fa-tools ml-2 text-purple-400"></i>
+                7) أخطاء شائعة وتوصيات للمبتدئين
+            </h3>
+            <h4 class="sub-section-header"><i class="fas fa-times-circle ml-2 text-red-400"></i>أخطاء شائعة تجنّبها</h4>
+            <ul class="styled-list">
+                <li><i class="fas fa-times list-icon"></i> استخدام ECB لبيانات حقيقية.</li>
+                <li><i class="fas fa-times list-icon"></i> إعادة استخدام IV مع نفس المفتاح.</li>
+                <li><i class="fas fa-times list-icon"></i> تمرير مفتاح ليس 8 بايت.</li>
+            </ul>
+
+            <h4 class="sub-section-header"><i class="fas fa-star ml-2 text-yellow-400"></i>مختصر التوصيات</h4>
+            <ul class="styled-list">
+                <li><i class="fas fa-check-circle list-icon"></i><strong>Mode:</strong> CBC</li>
+                <li><i class="fas fa-check-circle list-icon"></i><strong>Padding:</strong> PAD_PKCS5</li>
+                <li><i class="fas fa-check-circle list-icon"></i><strong>Key:</strong> 8 بايت عشوائي</li>
+                <li><i class="fas fa-check-circle list-icon"></i><strong>IV:</strong> 8 بايت عشوائي جديد لكل رسالة</li>
+                <li><i class="fas fa-check-circle list-icon"></i><strong>Output:</strong> Base64</li>
+            </ul>
+        </article>
+    </div>
+</div>
+{% endblock %}

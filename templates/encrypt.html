@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}تشفير البيانات{% endblock %}
+
+{% block content %}
+<div class="px-6 py-12">
+    <div class="text-center mb-12">
+        <h2 class="text-4xl font-extrabold text-white">
+            <i class="fas fa-lock text-blue-400"></i>
+            تشفير البيانات
+        </h2>
+        <p class="text-gray-400 mt-2">أدخل الإعدادات والنص المراد تشفيره أدناه.</p>
+    </div>
+
+    <form method="POST" class="space-y-8">
+        <div class="glass-card p-8">
+            <h3 class="text-2xl font-semibold mb-6 text-white border-b border-gray-700 pb-4">
+                <i class="fas fa-cogs ml-2 text-purple-400"></i>إعدادات التشفير
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="key" class="form-label">
+                        المفتاح (8 بايت فقط)
+                        <span class="info-tooltip">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="tooltip-text">المفتاح السري المستخدم للتشفير. يجب أن يتكون من 8 أحرف إنجليزية بالضبط (8 بايت).</span>
+                        </span>
+                    </label>
+                    <input type="text" name="key" class="form-input" maxlength="8" required placeholder="مثال: mysecret">
+                </div>
+
+                <div>
+                    <label for="padding" class="form-label">
+                        طريقة الحشو (Padding)
+                        <span class="info-tooltip">
+                            <i class="fas fa-info-circle"></i>
+                            <span id="padding-tooltip-text" class="tooltip-text"></span>
+                        </span>
+                    </label>
+                    <select name="padding" id="padding" class="form-input">
+                        <option value="PAD_PKCS5">PAD_PKCS5 (الأكثر أمانًا)</option>
+                        <option value="PAD_NORMAL">PAD_NORMAL</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="mode" class="form-label">
+                        وضع التشفير
+                        <span class="info-tooltip">
+                            <i class="fas fa-info-circle"></i>
+                             <span id="mode-tooltip-text" class="tooltip-text"></span>
+                        </span>
+                    </label>
+                    <select name="mode" id="mode" class="form-input">
+                        <option value="ECB" selected>ECB (بسيط)</option>
+                        <option value="CBC">CBC (يتطلب IV)</option>
+                    </select>
+                </div>
+
+                <div id="iv-container">
+                    <label for="iv" class="form-label">
+                        IV (8 بايت)
+                        <span class="info-tooltip">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="tooltip-text">متجه ابتدائي عشوائي يستخدم مرة واحدة فقط مع وضع CBC لزيادة الأمان. يجب أن يكون 8 بايت.</span>
+                        </span>
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input type="text" name="iv" id="iv-input" class="form-input" maxlength="8" placeholder="مطلوب لوضع CBC">
+                        <button type="button" onclick="generateIV()" class="btn-secondary-modern px-4 py-2 text-sm whitespace-nowrap">
+                            <i class="fas fa-magic ml-1"></i>
+                            توليد تلقائي
+                        </button>
+                    </div>
+                </div>
+                <div id="pad-char-container" class="hidden">
+                    <label for="pad_char" class="form-label">
+                        حرف الحشو
+                        <span class="info-tooltip">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="tooltip-text">الحرف الذي سيتم استخدامه لتكملة آخر كتلة بيانات. يظهر هذا الخيار فقط مع وضع PAD_NORMAL.</span>
+                        </span>
+                    </label>
+                    <input type="text" name="pad_char" class="form-input" maxlength="1" placeholder="حرف واحد فقط">
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card p-8">
+            <h3 class="text-2xl font-semibold mb-6 text-white border-b border-gray-700 pb-4">
+                <i class="fas fa-keyboard ml-2 text-purple-400"></i>النص الأصلي
+            </h3>
+            <textarea name="plaintext" rows="5" class="form-input" required placeholder="اكتب النص الذي تريد تشفيره هنا..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary-modern w-full text-lg">
+            <i class="fas fa-bolt ml-2"></i>ابدأ التشفير
+        </button>
+    </form>
+
+    {% if results %}
+    <div class="mt-12 glass-card p-8">
+        <h3 class="text-2xl font-semibold mb-6 text-white border-b border-gray-700 pb-4">
+             <i class="fas fa-check-circle ml-2 text-green-400"></i>النتائج المشفرة
+        </h3>
+        <div class="space-y-4">
+            <div>
+                <label class="font-medium text-gray-300">Hex</label>
+                <div class="relative">
+                    <textarea id="hex-result" class="form-input font-mono" readonly>{{ results.hex }}</textarea>
+                    <button onclick="copyResult('hex-result')" class="copy-btn"><i class="fas fa-copy"></i></button>
+                </div>
+            </div>
+            <div>
+                <label class="font-medium text-gray-300">Base64</label>
+                <div class="relative">
+                    <textarea id="b64-result" class="form-input font-mono" readonly>{{ results.base64 }}</textarea>
+                    <button onclick="copyResult('b64-result')" class="copy-btn"><i class="fas fa-copy"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

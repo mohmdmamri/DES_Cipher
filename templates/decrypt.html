@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}فك التشفير{% endblock %}
+{% block content %}
+<div class="px-6 py-12">
+    <div class="text-center mb-12">
+        <h2 class="text-4xl font-extrabold text-white">
+            <i class="fas fa-key text-green-400"></i>
+            فك تشفير البيانات
+        </h2>
+        <p class="text-gray-400 mt-2">أدخل البيانات المشفرة والإعدادات الصحيحة لاسترجاع النص الأصلي.</p>
+    </div>
+
+    <form method="POST" class="space-y-8">
+        <div class="glass-card p-8">
+            <h3 class="text-2xl font-semibold mb-6 text-white border-b border-gray-700 pb-4">
+                <i class="fas fa-cogs ml-2 text-purple-400"></i>إعدادات فك التشفير
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="key" class="form-label">
+                        المفتاح (8 بايت فقط)
+                        <span class="info-tooltip">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="tooltip-text">يجب أن يكون هذا هو نفس المفتاح الذي تم استخدامه في عملية التشفير.</span>
+                        </span>
+                    </label>
+                    <input type="text" name="key" class="form-input" maxlength="8" required placeholder="أدخل نفس مفتاح التشفير">
+                </div>
+
+                <div>
+                    <label for="padding" class="form-label">
+                        طريقة الحشو (Padding)
+                        <span class="info-tooltip">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="tooltip-text">اختر نفس طريقة الحشو التي استخدمت عند التشفير ليتمكن البرنامج من إزالة الحشو بشكل صحيح.</span>
+                        </span>
+                    </label>
+                    <select name="padding" id="padding" class="form-input">
+                        <option value="PAD_PKCS5">PAD_PKCS5</option>
+                        <option value="PAD_NORMAL">PAD_NORMAL</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="mode" class="form-label">
+                        وضع فك التشفير
+                         <span class="info-tooltip">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="tooltip-text">اختر نفس وضع التشفير (CBC أو ECB) الذي تم استخدامه في الأصل.</span>
+                        </span>
+                    </label>
+                    <select name="mode" id="mode" class="form-input">
+                        <option value="ECB">ECB</option>
+                        <option value="CBC">CBC</option>
+                    </select>
+                </div>
+
+                <div id="iv-container" class="hidden">
+                    <label for="iv" class="form-label">
+                        IV (8 بايت)
+                        <span class="info-tooltip">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="tooltip-text">إذا تم استخدام وضع CBC للتشفير، يجب إدخال نفس الـ IV المستخدم وقتها.</span>
+                        </span>
+                    </label>
+                    <input type="text" name="iv" class="form-input" maxlength="8" placeholder="مطلوب لوضع CBC">
+                </div>
+
+                <div id="pad-char-container" class="hidden">
+                    <label for="pad_char" class="form-label">حرف الحشو</label>
+                    <input type="text" name="pad_char" class="form-input" maxlength="1" placeholder="حرف واحد فقط">
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card p-8">
+            <h3 class="text-2xl font-semibold mb-6 text-white border-b border-gray-700 pb-4">
+                <i class="fas fa-file-alt ml-2 text-purple-400"></i>النص المشفر
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                <div class="md:col-span-2">
+                    <label for="ciphertext" class="form-label">أدخل النص المشفر هنا</label>
+                    <textarea name="ciphertext" rows="5" class="form-input font-mono" required placeholder="...الصق النص المشفر هنا"></textarea>
+                </div>
+                <div>
+                    <label for="input_format" class="form-label">
+                        تنسيق الإدخال
+                        <span class="info-tooltip">
+                            <i class="fas fa-info-circle"></i>
+                            <span class="tooltip-text">اختر التنسيق الذي يظهر به النص المشفر (Hex أو Base64) ليتم تحويله بشكل صحيح قبل فك التشفير.</span>
+                        </span>
+                    </label>
+                    <select name="input_format" class="form-input">
+                        <option value="hex">Hex</option>
+                        <option value="base64">Base64</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="w-full text-lg bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105">
+            <i class="fas fa-lock-open ml-2"></i>ابدأ فك التشفير
+        </button>
+    </form>
+
+    {% if result %}
+    <div class="mt-12 glass-card p-8">
+        <h3 class="text-2xl font-semibold mb-6 text-white border-b border-gray-700 pb-4">
+            <i class="fas fa-file-signature ml-2 text-green-400"></i>النص الأصلي المسترجع
+        </h3>
+        <div class="relative">
+            <textarea id="decrypted-result" class="form-input" readonly>{{ result }}</textarea>
+            <button onclick="copyResult('decrypted-result')" class="copy-btn"><i class="fas fa-copy"></i></button>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
